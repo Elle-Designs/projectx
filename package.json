@@ -1,0 +1,32 @@
+{
+  "name": "bethany-homes",
+  "version": "1.0.0",
+  "description": "Comprehensive rental property management system with M-Pesa integration",
+  "main": "index.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "server": "nodemon backend/server.js",
+    "client": "npm start --prefix frontend",
+    "dev": "concurrently &quot;npm run server&quot; &quot;npm run client&quot;",
+    "data:import": "node backend/seeder",
+    "data:destroy": "node backend/seeder -d",
+    "heroku-postbuild": "NPM_CONFIG_PRODUCTION=false npm install --prefix frontend && npm run build --prefix frontend"
+  },
+  "keywords": [
+    "property",
+    "management",
+    "rental",
+    "mpesa",
+    "tenant",
+    "access",
+    "control"
+  ],
+  "author": "NinjaTech AI",
+  "license": "MIT",
+  "dependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
